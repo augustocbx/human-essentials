@@ -39,6 +39,16 @@ RSpec.describe ProductDriveParticipant, type: :model do
   end
 
   context "Scopes" do
+    describe "alphabetized" do
+      it "orders by the displayed name, using contact name when business name is blank" do
+        zebras = create(:product_drive_participant, business_name: "Zebras", contact_name: "Aaron")
+        abc = create(:product_drive_participant, business_name: "ABC", contact_name: "Zach")
+        bob = create(:product_drive_participant, business_name: nil, contact_name: "Bob")
+
+        expect(described_class.alphabetized).to eq([abc, bob, zebras])
+      end
+    end
+
     describe "with_volumes" do
       subject { described_class.with_volumes }
       it "retrieves the amount of product that has been donated by participant" do
